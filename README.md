@@ -2,196 +2,151 @@
 
 **AI-Powered Smart Festival & Event Management Platform**
 
-Orbit is a full-stack event and festival management platform designed to simplify event planning, scheduling, venue management, participant registration, and conflict resolution. It combines modern web technologies with AI-powered features to deliver a smarter and more organized event management experience.
+Orbit is a full-stack platform for planning and managing festivals and events from one place. It supports event creation, venue and resource management, participant registration, scheduling, and AI-assisted event workflows.
 
----
+## ✨ Features
 
-## 🌟 Features
-
-### 🎯 Event Management
+### Event management
 - Create, update, delete, and manage events.
 - Upload and display event posters.
-- Manage event categories, venues, brands, and resources.
-- Mark events as featured.
-- Track event status and registration counts.
+- Organize events using categories, venues, brands, and resources.
+- Mark featured events and track event status and registration counts.
 
-### 👥 User & Participant Management
+### Users and registrations
 - User registration and authentication.
 - Personalized user dashboard.
-- Browse and explore upcoming events.
-- Register for events and track approval status.
-- Cancel event registrations.
+- Browse upcoming events and register.
+- Track registration approval status and cancel registrations.
 - Manage personal event schedules.
 
-### 🤖 AI-Powered Features
-- **AI Festival Assistant:** Get intelligent answers to event-related questions.
-- **AI Schedule Replanner:** Generate alternative schedules when plans change.
-- **AI Conflict Resolution:** Identify scheduling conflicts and explore possible solutions.
-- **AI Recommendations:** Discover events based on interests.
-- **AI Feedback Insights:** Analyze participant feedback.
+### AI-powered capabilities
+- **Festival Assistant:** Ask event-related questions.
+- **Schedule Replanner:** Explore alternative schedules when plans change.
+- **Conflict Resolution:** Identify scheduling conflicts and possible solutions.
+- **Recommendations:** Discover events based on interests.
+- **Feedback Insights:** Analyze participant feedback.
 - **Multilingual Translation:** Translate event-related content.
 
-### 📊 Admin Dashboard
+### Admin dashboard and notifications
 - Manage events, users, staff, venues, and resources.
-- Monitor registrations and event statistics.
-- Manage participant approvals.
-- View analytics and generate reports.
-- Monitor scheduling conflicts.
+- Monitor registrations, participant approvals, statistics, and reports.
+- Review scheduling conflicts.
+- Receive registration and event-related notifications.
 
-### 🔔 Notifications
-- Registration notifications.
-- Event-related updates.
-- User alerts and reminders.
-
----
-
-## 🛠️ Technology Stack
+## 🧰 Technology stack
 
 | Layer | Technologies |
 |---|---|
 | Frontend | React.js, Vite, Tailwind CSS |
 | Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
-| Authentication | JWT |
-| AI Integration | OpenAI / AI service integrations |
-| File Upload | Multer |
-| API Communication | Axios, REST API |
-| Development Tools | VS Code, Git, GitHub |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JSON Web Token (JWT), bcryptjs |
+| AI integration | Google Gemini API (@google/genai) |
+| Image storage | Cloudinary, Multer |
+| API communication | Axios, REST APIs |
+| Tools | Git, GitHub, VS Code |
 
----
-
-## 🏗️ Project Architecture
+## 📁 Project structure
 
 ```text
-Orbit/
-│
-├── client/
-│   ├── public/
-│   └── src/
-│       ├── api/
-│       ├── components/
-│       ├── context/
-│       ├── pages/
-│       │   ├── admin/
-│       │   ├── auth/
-│       │   └── user/
-│       └── App.jsx
-│
+Event-System-Orbit/
+├── client/                 # React + Vite frontend
 ├── server/
 │   └── src/
-│       ├── config/
-│       ├── controllers/
-│       ├── middleware/
-│       ├── models/
-│       ├── routes/
-│       ├── services/
-│       └── utils/
-│
+│       ├── config/         # Database configuration
+│       ├── controllers/    # Request handlers
+│       ├── middleware/     # Authentication and upload middleware
+│       ├── models/         # Mongoose models
+│       ├── routes/         # API routes
+│       ├── seeds/          # Seed scripts
+│       ├── utils/          # Shared utilities
+│       └── index.js        # Express application entry point
+├── package.json
 └── README.md
 ```
 
----
+## ⚙️ Run locally
 
-## ⚙️ Installation & Setup
+### Prerequisites
+- Node.js and npm
+- A MongoDB Atlas connection string (or a local MongoDB instance)
+- Google Gemini API key for AI features
+- Cloudinary account credentials for image uploads
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Alokraj76/Event-Manage.git
-cd Event-Manage
+git clone https://github.com/alok8171/Event-System-Orbit-.git
+cd Event-System-Orbit-
 ```
 
-### 2. Setup Backend
+### 2. Install dependencies
+
+From the project root:
 
 ```bash
-cd server
 npm install
+npm run install:all
 ```
 
-Create a `.env` file inside the server directory:
+### 3. Configure the backend
+
+Create a file named `.env` inside the `server/` directory:
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=replace_with_a_long_random_secret
 CLIENT_URL=http://localhost:5173
+GEMINI_API_KEY=your_google_gemini_api_key
+GEMINI_MODEL=your_supported_gemini_model
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+NODE_ENV=development
 ```
 
-Add any additional AI provider credentials required by your configured AI services.
+Use your own credentials. Never commit the real `.env` file or share API keys, database credentials, or JWT secrets publicly.
 
-Start the backend:
+### 4. Start the application
+
+From the project root, run both frontend and backend:
 
 ```bash
 npm run dev
 ```
 
-### 3. Setup Frontend
-
-Open another terminal:
+Alternatively, run them in separate terminals:
 
 ```bash
-cd client
-npm install
+npm run dev:server
+npm run dev:client
 ```
 
-Create a `.env` file inside the client directory:
+### 5. Open the application
 
-```env
-VITE_API_URL=http://localhost:5000
-```
+- Frontend: http://localhost:5173
+- Backend health check: http://localhost:5000/api/health
 
-Start the frontend:
+The health endpoint should return a JSON response indicating that the API is running.
 
-```bash
-npm run dev
-```
+## 🔐 Environment and security
 
-### 4. Open the Application
+- Keep `server/.env` private; it is excluded through `.gitignore`.
+- Use placeholder values in any example environment file.
+- Use a strong, unique `JWT_SECRET` outside local development.
+- Do not expose Gemini, Cloudinary, or MongoDB credentials in frontend code or commits.
 
-```text
-Frontend: http://localhost:5173
-Backend:  http://localhost:5000
-API Health: http://localhost:5000/api/health
-```
+## 🚀 Possible future enhancements
 
----
-
-## 🔐 Environment Variables
-
-Never commit your `.env` files, database credentials, API keys, or JWT secrets to GitHub.
-
-Use `.env.example` files with placeholder values for other developers.
-
----
-
-## 🔮 Future Enhancements
-
-- Persistent cloud storage for event posters.
-- Advanced AI-based event recommendations.
-- Real-time event updates.
-- QR-based event attendance.
+- QR-code-based event attendance.
+- Real-time event updates and reminders.
+- More advanced event recommendations.
 - Enhanced analytics and reporting.
-- Improved mobile experience.
+- Further improvements to the mobile experience.
 
----
+## 👨‍💻 Repository
 
-## 👨‍💻 Developer
+Maintained by [@alok8171](https://github.com/alok8171).
 
-**Alok Raj**
-
-Full-Stack Developer | MCA Student
-
-Interested in Java, JavaScript, React, Node.js, MongoDB, and AI-powered applications.
-
-- GitHub: [@Alokraj76](https://github.com/Alokraj76)
-- Project: [Orbit – Event Intelligence](https://github.com/Alokraj76/Event-Manage)
-
----
-
-## ⭐ Support
-
-If you find Orbit interesting, consider giving this repository a ⭐ on GitHub.
-
-**Built with passion, powered by technology, and designed to make every event smarter.**
-
-### Orbit | Event Intelligence 🚀
+**Orbit | Event Intelligence** — making festival and event management smarter. 🚀
